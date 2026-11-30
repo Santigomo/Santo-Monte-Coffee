@@ -1,119 +1,81 @@
 # CLAUDE.md · Santo Monte
 
-Guía de decisiones del sitio web de **Santo Monte · Café de altura y especialidad**. Mantener actualizado con cada cambio relevante.
+Decisiones del sitio de **Santo Monte · Café de altura y especialidad**. Mantener actualizado con cada cambio relevante. La arquitectura de referencia está en `ARQUITECTURA.md` (documento del dueño); este archivo dice cómo se aplicó aquí.
 
 ## Qué es
 
-- Vitrina de marca estática. **No** hay pagos, carrito, cuentas ni base de datos.
-- Los pedidos se hacen por **WhatsApp** (`wa.me/573028411167`) con un mensaje prellenado que incluye producto, presentación y cantidad. Instagram (@santomontecoffee) queda como canal secundario.
-- Dominio de producción: `https://santomontecoffee.online` (comprado en Hostinger; debe usar los nameservers de Cloudflare).
-- Despliegue: Cloudflare **Worker con Static Assets** (`wrangler.jsonc`, sirve `dist/`), conectado a GitHub. Build: `npm run build`; deploy: `npx wrangler deploy`. `_headers` y `_redirects` funcionan igual que en Pages.
+- Catálogo bilingüe con pedidos por **WhatsApp** (`wa.me/573028411167`). No hay pagos ni cuentas de clientes.
+- Arquitectura: **Laravel 13 (`api/`) + Next.js 16 (`web/`)** en un VPS, con SQLite, panel propio e inventario por sede. Se migró desde un sitio estático en Astro (sigue en la rama `main` hasta que se una `migracion-laravel-next`).
+- Dominio: `https://santomontecoffee.online` (comprado en Hostinger; DNS en Cloudflare). El Worker de Cloudflare deja de usarse: ver `DESPLIEGUE.md`.
 
-## Decisiones de contenido (confirmadas con el dueño)
+## Decisiones del dueño
 
 | Tema | Decisión |
 |---|---|
-| Presentaciones | Solo **250 g**. La bolsa de 500 g del Caturra no se publica. |
-| Precios | **No se muestran.** En su lugar: «Pregunta por el tuyo» / «Ask about yours». |
-| Fechas | **No se muestran fechas** (ni de tostión ni de lote). Por eso no se usan las láminas de bitácoras, que llevan la fecha en la barra superior. |
-| Kits | V60 y prensa francesa **aún no se venden**: se muestran como «Próximamente» con botón de aviso por WhatsApp (`disponible: false`). |
-| Aprende | Sí: página con las 6 lecciones de «La montaña no miente» y las recetas de V60 y blend. |
-| Logo del menú | Ojo versión *sticker* (mejor en tamaños pequeños) + wordmark original, ambos en SVG. |
+| Presentaciones | Solo **250 g** hoy. El campo `presentaciones` admite más (p. ej. `[250, 340]`). |
+| Precios | **No se muestran**: «Pregunta por el tuyo» / «Ask about yours». `precio_cop` existe en la base pero la API pública no lo devuelve. |
+| Fechas | No se muestran fechas de tostión ni de lote. |
+| Kits | V60 y prensa francesa **próximamente** (`proximamente = true`, categoría con `modo_vitrina = proximamente`): botón de aviso por WhatsApp, sin pedido. |
+| Pedido | **Varios cafés** en una bolsa (localStorage, sin precios) y un solo mensaje a WhatsApp. Antes de enviar se consulta `/catalogo/stock` sin caché. |
+| Video | Hero con video: vertical en celular y horizontal en pantallas apaisadas, una sola reproducción, póster con movimiento reducido. |
+| Diseño | **Sobrio**: sin líneas, grillas ni curvas de nivel. Solo los colores de la marca, el ojo como recurso gráfico, fotos y bolsas. |
+| Aprende | Página con las 6 lecciones de «La montaña no miente» y las recetas de V60 y blend (contenido fijo en código). |
 | Ombligón | No se publica. |
-| Idiomas | Español (por defecto, sin prefijo) e inglés (`/en/`). |
+| Idiomas | Español sin prefijo e inglés en `/en`. Los textos del catálogo tienen columna `_en`. |
 
-## Stack
+## Forma de trabajo (de ARQUITECTURA.md §0)
 
-- **Astro 7** (salida estática) + **TypeScript estricto**.
-- **Tailwind CSS v4** vía `@tailwindcss/vite`. Tokens de marca en `@theme` (`src/styles/global.css`).
-- **Motion** (`motion/mini` + `inView`, ~12 KB de JS en total) para animaciones. Todo respeta `prefers-reduced-motion`.
-- **Content Collections** con esquemas Zod para cafés, kits y lecciones (JSON).
-- **astro:assets** (sharp) para imágenes: AVIF con respaldo WebP, `srcset` y carga diferida.
-- `@astrojs/sitemap` para el sitemap. JSON-LD hecho a mano.
-- Transiciones entre páginas con View Transitions nativas de CSS (`@view-transition`), sin JS.
+- Código, comentarios, tablas y componentes en español. Los comentarios explican el **porqué**.
+- Commits pequeños, agregando archivo por archivo (nunca `git add -A`). Revisar `git diff --cached --stat`.
+- **No hacer push ni desplegar sin que el dueño lo pida.**
+- Verificar antes de decir "listo": `php artisan test`, `npm run lint`, `npx tsc --noEmit` y capturas en 390 y 1280 px.
+- Lo que pidan "quitar por ahora" se apaga con un interruptor, no se borra.
+- Secretos solo en `.env` / `.env.local` / `.env.production`; el repo lleva los `.env.example`.
 
-## Estructura
+## api/ (Laravel 13, PHP 8.3, SQLite)
 
-```
-assets/                 Fuente de marca (NO editar; las imágenes se importan desde aquí)
-public/                 Se sirve tal cual: fuentes, favicon, OG, SVG de marca optimizados,
-                        _headers y _redirects (Cloudflare), robots.txt
-wrangler.jsonc          Worker de Cloudflare con Static Assets (404 y barra final)
-scripts/optimize-svg.mjs  Copia y optimiza logos/texturas de assets/ a public/brand/
-src/
-  content.config.ts     Esquemas de las colecciones
-  content/cafes/*.json  Un archivo por café
-  content/kits/*.json   Kits (disponible: false = Próximamente)
-  content/lecciones/*.json  Lecciones de «La montaña no miente»
-  data/site.json        WhatsApp, Instagram, dominio
-  data/lote.json        Productor, finca, origen, altura
-  data/recetas.ts       Recetas de las bitácoras (bilingüe)
-  i18n/ui.ts            Textos de interfaz y rutas traducidas
-  i18n/utils.ts         Traducción y rutas
-  lib/cafes.ts          Lectura y nombres de cafés, textos del mensaje
-  lib/whatsapp.ts       Construcción de enlaces wa.me
-  layouts/BaseLayout.astro
-  components/brand/     Logo, Topbar (firma), FichaLote
-  components/product/   Bolsa, CafeCard, PedidoWhatsApp
-  components/sections/  Secciones de la home y reutilizables
-  components/pages/     Páginas completas que reciben `lang`
-  pages/                Rutas ES y /en/ (archivos finos que usan components/pages)
-  scripts/motion.ts     Animaciones
-  scripts/pedido.ts     Actualiza el enlace de WhatsApp al cambiar presentación/cantidad
-  styles/global.css     Fuentes, tokens, utilidades y componentes de marca
-```
+- `config/tienda.php`: toda la configuración propia; en el código siempre `config('tienda.*')`.
+- Tablas: `categorias`, `productos` (bilingüe, ficha técnica, `bolsa`, `proximamente`, `limitado`), `categoria_producto`, `producto_medios`, `sedes`, `producto_sede` (inventario real), `avisos`.
+- Público (`/api/catalogo`, `/productos/{slug}`, `/stock`, `/aviso`): solo lectura, **sin cifras de stock ni precio** (`App\Support\Serializador`).
+- Panel (`/api/admin/*`): Bearer `ADMIN_TOKEN` con `hash_equals`, 120 req/min. Subidas con `POST` + `_method=PATCH`.
+- Fotos → WebP (`ImageOptimizer`, conserva transparencia de las bolsas); videos → H.264 (`VideoOptimizer`, `VideoPoster`).
+- Cada escritura del panel llama a `Sitio::revalidar()` → `POST web/api/revalidar`.
+- Seeder `CatalogoSeeder` lee `database/seeders/datos/catalogo.json` y copia fotos desde `../assets`.
+- Mensajes de validación en español: `lang/es/validation.php`.
+- En local: `scripts/api-dev.sh` (límites de subida de 128 MB).
 
-## Mapa del sitio
+## web/ (Next.js 16, React 19, TypeScript)
 
-| ES | EN |
-|---|---|
-| `/` | `/en/` |
-| `/cafes/` | `/en/coffees/` |
-| `/cafes/[id]/` | `/en/coffees/[id]/` |
-| `/origen/` | `/en/origin/` |
-| `/aprende/` | `/en/learn/` |
-| `/404` | — |
+- Leer `web/AGENTS.md`: Next 16 tiene cambios grandes. `cacheComponents: false` a propósito (ISR clásico con `revalidate = 60`).
+- Rewrites `/api-tienda/*` y `/tienda-storage/*` → Laravel. El servidor llama directo a `API_INTERNA`.
+- Tres layouts raíz: `app/(es)`, `app/(en)/en`, `app/(admin)/admin`; 404 global en `app/global-not-found.tsx` (`experimental.globalNotFound`).
+- Páginas como componentes con `lang` en `src/components/paginas/`; las rutas son archivos finos.
+- `src/lib/catalogo.ts` (tipos + fetch público, timeout 8 s, la portada se publica aunque la API caiga), `i18n.ts`, `marca.ts`, `contenido.ts`, `seo.ts`, `admin-api.ts`.
+- Pedido: `components/carrito/` (`CarritoProvider`, `Pedido`, `SelectorPedido`). La tarjeta lleva a la ficha; desde la ficha se agrega.
+- Panel: `app/(admin)/admin/*` + `components/admin/Marco.tsx`. Login `/api/admin-auth` (sha256 + timingSafeEqual, 5 intentos / 15 min). Token en localStorage 30 días.
+- Estilos: CSS propio en `src/app/globals.css` (sitio) y `src/app/admin.css` (panel). Tailwind no se usa.
+- Fuentes con `next/font/local` (`src/lib/fuentes.ts`). Imágenes fijas: `scripts/optimizar-estaticos.mjs` → `public/img`.
+- Video del hero: `public/videos/hero-v1-{vertical,horizontal}.{webm,mp4,jpg}`. Para reemplazarlo, cambia el nombre (`hero-v2`).
+- SEO: `metadatos()` con canonical + hreflang, JSON-LD (`Organization`, `WebSite`, `Product` sin `offers`, `BreadcrumbList`, `Place`, `Article`), `sitemap.ts`, `robots.ts` (bloquea `/admin` y `/api`).
 
-El `id` de cada café es el nombre del archivo JSON (p. ej. `caturra-lavado`).
+## Identidad visual
 
-## Identidad visual («Vigilia Mineral»)
+- Paleta: negro tierra `#0E0D0B`, verde monte `#2F3B2A`, musgo `#5E6B4E`, crema de café `#D9C3A0`, crema leche `#EFE6D6`, papel `#F7F1E6`.
+- Tipografía: Archivo Condensed Black en mayúsculas (`.display`), Gloock (`.serif`), Space Mono (texto), Nothing You Could Do (`.mano`).
+- Secciones separadas por bloques de color (`.seccion--negro/verde/papel/leche/crema`). Tarjetas con fondo tenue (`--velo`), sin bordes. Botones rellenos.
+- El ojo: grande y tenue detrás del contenido (`.ojo-fondo`), pequeño sobre los títulos (`.marca-seccion`), en el hero y en el botón del pedido.
+- Bolsas siempre completas, recortadas y con sombra.
 
-- Sobria, melancólica, brutalista, con un toque de vidrio.
-- Paleta: negro tierra `#0E0D0B`, verde monte `#2F3B2A`, musgo `#5E6B4E`, crema de café `#D9C3A0`, crema leche `#EFE6D6`, papel `#F7F1E6`. El musgo no se usa para texto sobre fondos oscuros (contraste).
-- Tipografía: Archivo Condensed Black en mayúsculas (`sm-display`), proceso en contorno (`sm-contorno`), Gloock para variedades y citas (`sm-serif`), Space Mono para texto (`body`, `sm-etiqueta`), Nothing You Could Do para notas a mano (`sm-mano`).
-- Firma: barra superior `SANTO MONTE | sección | navegación` (sin barra inferior), líneas de 1,5 px (`--rule`), curvas de nivel y grilla, radio de 2 px.
-- Fondos con color de texto automático: `sm-bg-negro`, `sm-bg-verde`, `sm-bg-leche`, `sm-bg-papel`. Textura: `sm-textura` con la variable `--textura`.
-- Bolsas: siempre completas, recortadas y con sombra (`Bolsa.astro`). Nunca recortes cuadrados.
-- Logo: siempre los archivos originales. `-crema` sobre oscuro, `-oscuro` sobre claro.
+## Rendimiento (Lighthouse móvil, build de producción en local)
 
-## Animación y accesibilidad
+Inicio 92 · Origen 93 · Aprende 92 · Ficha 86 en rendimiento; 100 en accesibilidad, buenas prácticas y SEO.
+La ficha pierde puntos porque en local la bolsa pasa por el servidor de PHP de un solo hilo; en producción la sirve nginx.
+Archivo no se precarga (88 KB competían con la imagen LCP). Tras cada `npm run build` hay que revalidar (lo hace `actualizar.sh`):
+si no, el caché ISR puede quedar con páginas que apuntan a CSS/JS de la compilación anterior.
 
-- Un script inline añade `.sm-motion` a `<html>` solo si no hay movimiento reducido. Si el módulo de Motion no carga en 2,5 s, se quita y todo queda visible.
-- `[data-reveal]`, `[data-reveal-group]`, `[data-rise]`, `[data-parallax]`, `[data-tilt]` (ver `src/scripts/motion.ts`).
-- El hero no oculta texto al cargar (las bolsas solo se mueven con transform), para no retrasar el LCP.
-- HTML semántico, enlace «Saltar al contenido», foco visible, menú móvil con `aria-expanded`, Escape y foco atrapado.
-- Texto mínimo de 12 px.
+## Pendientes
 
-## SEO
-
-- `SEO.astro`: title, description, canonical, hreflang (es, en, x-default), Open Graph y Twitter.
-- JSON-LD: `Organization` (todas las páginas), `WebSite` (inicio), `ItemList` (cafés), `Product` + `BreadcrumbList` (ficha), `Place` (origen), `Article` (aprende).
-- `Product` va sin `offers` a propósito, porque no se publican precios. Google no mostrará el fragmento enriquecido de precio; los datos de producto siguen siendo válidos.
-- La imagen OG de cada ficha se genera desde la foto del café (1200×630).
-
-## Rendimiento (Lighthouse móvil, servidor local)
-
-Inicio 93 · Ficha 94 · Origen 96 · Cafés 92 en rendimiento; 98–100 en accesibilidad, buenas prácticas y SEO.
-
-## Convenciones
-
-- Código y comentarios en español; nombres de componentes en PascalCase.
-- Commits pequeños, descriptivos, en español.
-- Textos nuevos: siempre en `es` y `en`.
-- `npm run build` ejecuta `astro check` antes de compilar: no debe haber errores de tipos.
-
-## Pendientes y posibles mejoras
-
-- Agregar fotos y contenido reales de los kits cuando existan; cambiar `disponible` a `true`.
-- Si se vuelven a publicar precios: añadir `precio` al esquema y `offers` al JSON-LD.
-- Revisar las traducciones al inglés de las notas de cata.
+- Contratar el VPS y desplegar (`DESPLIEGUE.md`); desconectar el Worker de Cloudflare antes de unir la rama a `main`.
+- Fotos y precio de los kits cuando existan.
+- Revisar las traducciones al inglés.
+- Si se publican precios: devolver `precio_cop` en el `Serializador` y agregar `offers` al JSON-LD.
