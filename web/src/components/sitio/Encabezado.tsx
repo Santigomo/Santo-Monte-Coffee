@@ -69,7 +69,7 @@ export function Encabezado({ lang, alterna }: { lang: Lang; alterna: string }) {
             <a className="boton" href={waLink(tx.waGeneral)} target="_blank" rel="noopener">{tx.pedirWhatsapp}</a>
             <a className="enlace" href={alterna} hrefLang={lang === "es" ? "en" : "es"}>{tx.otroIdioma}</a>
           </div>
-          <img src="/marca/ojo-crema.svg" alt="" className="ojo-fondo" style={{ right: "-30%", bottom: "8%", width: "120%" }} />
+          <img src="/marca/ojo-crema.svg" alt="" className="ojo-fondo" style={{ right: "-30%", bottom: "8%", width: "120%" }} loading="lazy" fetchPriority="low" />
         </div>
       )}
     </header>

@@ -8,7 +8,7 @@ export function Pie({ lang, alterna }: { lang: Lang; alterna: string }) {
   const tel = `+${MARCA.whatsapp.slice(0, 2)} ${MARCA.whatsapp.slice(2, 5)} ${MARCA.whatsapp.slice(5, 8)} ${MARCA.whatsapp.slice(8)}`;
   return (
     <footer className="pie">
-      <img src="/marca/ojo-crema.svg" alt="" className="ojo-fondo" style={{ right: "-18%", bottom: "-20%", width: "min(80vw, 900px)" }} loading="lazy" />
+      <img src="/marca/ojo-crema.svg" alt="" className="ojo-fondo" style={{ right: "-18%", bottom: "-20%", width: "min(80vw, 900px)" }} loading="lazy" fetchPriority="low" />
       <div className="contenedor" style={{ position: "relative", zIndex: 1 }}>
         <div className="pie__fila">
           <div>

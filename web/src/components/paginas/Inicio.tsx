@@ -45,7 +45,7 @@ export async function Inicio({ lang }: { lang: Lang }) {
 
         {/* Manifiesto */}
         <section className="seccion seccion--papel" aria-labelledby="manifiesto">
-          <img src="/marca/ojo-oscuro.svg" alt="" className="ojo-fondo" style={{ left: "-12%", top: "8%" }} loading="lazy" />
+          <img src="/marca/ojo-oscuro.svg" alt="" className="ojo-fondo" style={{ left: "-12%", top: "8%" }} loading="lazy" fetchPriority="low" />
           <div className="contenedor dos-columnas">
             <div className="revelar">
               <p className="etiqueta" style={{ marginBottom: "1.4rem" }}>{lang === "es" ? "Lo que el monte vio" : "What the mountain saw"}</p>
@@ -65,7 +65,7 @@ export async function Inicio({ lang }: { lang: Lang }) {
 
         {/* Catálogo */}
         <section id="cafes" className="seccion seccion--verde" aria-labelledby="cafes-titulo">
-          <img src="/marca/ojo-crema.svg" alt="" className="ojo-fondo" style={{ right: "-25%", top: "-6%" }} loading="lazy" />
+          <img src="/marca/ojo-crema.svg" alt="" className="ojo-fondo" style={{ right: "-25%", top: "-6%" }} loading="lazy" fetchPriority="low" />
           <div className="contenedor">
             {vitrinas.length === 0 && (
               <div className="titulo-seccion">
@@ -194,7 +194,7 @@ export async function Inicio({ lang }: { lang: Lang }) {
 
         {/* Cómo pedir */}
         <section className="seccion seccion--verde" aria-labelledby="pedir">
-          <img src="/marca/ojo-crema.svg" alt="" className="ojo-fondo" style={{ left: "-20%", bottom: "-30%" }} loading="lazy" />
+          <img src="/marca/ojo-crema.svg" alt="" className="ojo-fondo" style={{ left: "-20%", bottom: "-30%" }} loading="lazy" fetchPriority="low" />
           <div className="contenedor dos-columnas">
             <div className="revelar">
               <p className="etiqueta">{tx.comoPedir}</p>

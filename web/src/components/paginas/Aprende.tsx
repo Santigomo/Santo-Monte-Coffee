@@ -16,7 +16,7 @@ export function Aprende({ lang }: { lang: Lang }) {
       <Encabezado lang={lang} alterna={alterna} />
       <main id="contenido">
         <section className="seccion seccion--negro">
-          <img src="/marca/ojo-crema.svg" alt="" className="ojo-fondo" style={{ right: "-22%", top: "0" }} />
+          <img src="/marca/ojo-crema.svg" alt="" className="ojo-fondo" style={{ right: "-22%", top: "0" }} loading="lazy" fetchPriority="low" />
           <div className="contenedor">
             <p className="etiqueta">{es ? "Serie · 6 lecciones" : "Series · 6 lessons"}</p>
             <h1 className="display t-4" style={{ marginTop: "1rem", maxWidth: "14ch" }}>{tx.aprendeTitulo}</h1>

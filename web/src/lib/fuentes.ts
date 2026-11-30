@@ -7,7 +7,9 @@ export const archivo = localFont({
   weight: "100 900",
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
   display: "swap",
-  preload: true,
+  // Sin precarga: pesa 88 KB y competía con la imagen principal (LCP). next/font genera
+  // un respaldo con métricas ajustadas, así que el cambio de fuente casi no mueve el diseño.
+  preload: false,
 });
 export const mono = localFont({
   src: [

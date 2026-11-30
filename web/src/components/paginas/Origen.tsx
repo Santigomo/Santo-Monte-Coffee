@@ -40,7 +40,7 @@ export function Origen({ lang }: { lang: Lang }) {
         </section>
 
         <section className="seccion seccion--papel">
-          <img src="/marca/ojo-oscuro.svg" alt="" className="ojo-fondo" style={{ right: "-20%", top: "10%" }} loading="lazy" />
+          <img src="/marca/ojo-oscuro.svg" alt="" className="ojo-fondo" style={{ right: "-20%", top: "10%" }} loading="lazy" fetchPriority="low" />
           <div className="contenedor dos-columnas">
             <div className="revelar">
               <h2 className="serif t-3">{tx.origenTitulo}</h2>

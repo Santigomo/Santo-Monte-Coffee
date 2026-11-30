@@ -53,7 +53,7 @@ export function Producto({ producto: p, lang }: { producto: ProductoDetalle; lan
             <Link className="enlace" href={rutas.cafes[lang]} style={{ fontSize: "var(--t-pequeno)" }}>← {tx.volver}</Link>
             <div className="ficha" style={{ marginTop: "1.6rem" }}>
               <div className="ficha__bolsa">
-                <img src="/marca/ojo-oscuro.svg" alt="" className="ojo-fondo" style={{ top: "6%" }} />
+                <img src="/marca/ojo-oscuro.svg" alt="" className="ojo-fondo" style={{ top: "6%" }} loading="lazy" fetchPriority="low" />
                 {p.bolsa && <img className="bolsa" src={p.bolsa} alt={`${completo}, ${p.presentaciones[0] ?? 250} g`} width={460} height={700} fetchPriority="high" />}
                 <p className="mano t-1" style={{ position: "absolute", bottom: "1.2rem", right: "1.4rem", color: "var(--verde)", zIndex: 1 }}>{tx.aprobado}</p>
               </div>
