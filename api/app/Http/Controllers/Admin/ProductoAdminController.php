@@ -102,9 +102,22 @@ class ProductoAdminController extends Controller
         return response()->json($this->datosPanel($producto->fresh(['medios', 'sedes', 'categoria'])));
     }
 
+    /**
+     * La portada ordena por el pivote de cada sección (categoria_producto.orden),
+     * así que se actualizan los dos: si no, el cambio no se ve en el sitio.
+     */
     public function reordenar(Request $request): JsonResponse
     {
-        return $this->reordenarModelo($request, Producto::class);
+        $ids = $request->validate(['ids' => 'required|array', 'ids.*' => 'integer'])['ids'];
+        DB::transaction(function () use ($ids) {
+            foreach ($ids as $posicion => $id) {
+                Producto::whereKey($id)->update(['orden' => $posicion]);
+                DB::table('categoria_producto')->where('producto_id', $id)->update(['orden' => $posicion]);
+            }
+        });
+        Sitio::revalidar();
+
+        return response()->json(['ok' => true]);
     }
 
     public function borrarMedio(ProductoMedio $medio): JsonResponse

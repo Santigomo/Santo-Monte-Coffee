@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Categoria;
+use App\Models\Producto;
 use App\Support\Sitio;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -38,7 +39,7 @@ class CategoriaAdminController extends Controller
     public function destroy(Categoria $categoria): JsonResponse
     {
         // No se borra una categoría con productos: primero se mueven o se apagan.
-        if ($categoria->productos()->exists() || \App\Models\Producto::where('categoria_id', $categoria->id)->exists()) {
+        if ($categoria->productos()->exists() || Producto::where('categoria_id', $categoria->id)->exists()) {
             return response()->json(['message' => 'La categoría tiene productos. Muévelos o apágala en lugar de borrarla.'], 422);
         }
         $categoria->delete();

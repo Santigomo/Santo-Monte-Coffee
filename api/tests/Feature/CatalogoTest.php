@@ -74,4 +74,14 @@ class CatalogoTest extends TestCase
             'categoria_id' => $p->categoria_id, 'nombre' => 'Geisha', 'notas' => 'Jazmín, Bergamota',
         ])->assertCreated()->assertJson(['slug' => 'geisha', 'notas' => ['Jazmín', 'Bergamota']]);
     }
+
+    public function test_reordenar_cambia_el_orden_publico(): void
+    {
+        config(['tienda.admin_token' => 't']);
+        $a = $this->cafe();
+        $b = $this->cafe();
+        $this->withToken('t')->postJson('/api/admin/productos/reordenar', ['ids' => [$b->id, $a->id]])->assertOk();
+        $slugs = collect($this->getJson('/api/catalogo')->json('0.productos'))->pluck('slug')->all();
+        $this->assertSame([$b->slug, $a->slug], $slugs);
+    }
 }
