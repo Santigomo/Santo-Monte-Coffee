@@ -73,7 +73,7 @@ export function Origen({ lang }: { lang: Lang }) {
             </ol>
             <div className="tira-fotos" style={{ marginTop: "4rem", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
               <figure className="foto revelar"><img src="/img/granos-800.webp" alt={es ? "Granos de café tostado en primer plano." : "Close-up of roasted coffee beans."} loading="lazy" width={800} height={667} /></figure>
-              <figure className="foto revelar"><img src="/img/manos-800.webp" alt={es ? "Manos sosteniendo granos de café." : "Hands holding coffee beans."} loading="lazy" width={800} height={1067} /></figure>
+              <figure className="foto revelar"><img src="/img/manos-800.webp" alt={es ? "Manos pegando la etiqueta de Santo Monte en una bolsa, junto a granos de café." : "Hands applying the Santo Monte label to a bag, next to coffee beans."} loading="lazy" width={800} height={1067} /></figure>
             </div>
             <Link className="boton" href={rutas.cafes[lang]} style={{ marginTop: "3rem" }}>{tx.verCafes} <span className="flecha" aria-hidden="true">→</span></Link>
           </div>
