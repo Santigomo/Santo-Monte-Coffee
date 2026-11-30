@@ -1,8 +1,18 @@
+# Dependencias y compilados
 node_modules/
+vendor/
+.next/
 dist/
 .astro/
 .wrangler/
+# Secretos: solo se versionan los .env.example
 .env
 .env.*
+!.env.example
+# Varios
+*.log
+*.zip
+respaldo*.tar.gz
+ffmpeg2pass*
 .DS_Store
-npm-debug.log*
+/recursos/
