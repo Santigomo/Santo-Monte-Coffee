@@ -1,0 +1,224 @@
+{
+  "_nota": "Datos iniciales del catálogo. Las rutas de imagen son relativas a assets/ en la raíz del repo.",
+  "lote": {
+    "finca": "Finca Anaya",
+    "productor": "Anaya",
+    "region": "Pitalito, Huila",
+    "altitud_msnm": 1650
+  },
+  "cafes": [
+    {
+      "slug": "caturra-lavado",
+      "orden": 1,
+      "nombre": "Caturra",
+      "nombre_en": "Caturra",
+      "proceso": "lavado",
+      "titular": "El clásico de todos los días, bien hecho.",
+      "titular_en": "The everyday classic, done right.",
+      "descripcion": "Nació como una mutación natural del Borbón en Brasil y llegó a ser cerca de la mitad del café de Colombia.\n\nEs el clásico, el de todos los días, pero bien hecho: dulce, redondo y fácil de querer.",
+      "descripcion_en": "Born as a natural Bourbon mutation in Brazil, it once made up nearly half of Colombia's coffee.\n\nThe everyday classic, done right: sweet, round and easy to love.",
+      "perfil": "Lo dulce y clásico",
+      "perfil_en": "Sweet and classic",
+      "para_ti_si": "Estás empezando en el café de especialidad",
+      "para_ti_si_en": "You're just getting into specialty coffee",
+      "notas": [
+        "Caramelo",
+        "Melcocha",
+        "Frutos secos"
+      ],
+      "notas_en": [
+        "Caramel",
+        "Taffy",
+        "Nuts"
+      ],
+      "presentaciones": [
+        250
+      ],
+      "limitado": false,
+      "bolsa": "productos/bolsa-caturra-lavado-250g.png",
+      "fotos": [
+        "fotos/producto/caturra-250g-01-2400.jpg",
+        "fotos/producto/caturra-250g-02-2400.jpg",
+        "fotos/producto/caturra-250g-03-2400.jpg",
+        "fotos/producto/caturra-250g-acostada-2400.jpg"
+      ],
+      "alt": "Bolsa negra de Santo Monte Caturra lavado de 250 g con la etiqueta escrita a mano.",
+      "alt_en": "Black Santo Monte bag of washed Caturra, 250 g, with its hand-written label."
+    },
+    {
+      "slug": "borbon-rosado-lavado",
+      "orden": 2,
+      "nombre": "Borbón Rosado",
+      "nombre_en": "Pink Bourbon",
+      "proceso": "lavado",
+      "titular": "Rosado por fuera, etíope por dentro.",
+      "titular_en": "Pink outside, Ethiopian inside.",
+      "descripcion": "A pesar del nombre, análisis genéticos indican que no es un Borbón: está emparentado con variedades etíopes.\n\nSu cereza madura en rosado y en la taza deja miel, melcocha y fruta suave.",
+      "descripcion_en": "Despite the name, genetic analyses indicate it isn't a Bourbon: it's related to Ethiopian varieties.\n\nIts cherries ripen pink, and the cup brings honey, taffy and soft fruit.",
+      "perfil": "La miel y la fruta suave",
+      "perfil_en": "Honey and soft fruit",
+      "para_ti_si": "Te gusta la miel y el durazno",
+      "para_ti_si_en": "You love honey and peach",
+      "notas": [
+        "Melcocha",
+        "Miel",
+        "Cítrico",
+        "Durazno"
+      ],
+      "notas_en": [
+        "Taffy",
+        "Honey",
+        "Citrus",
+        "Peach"
+      ],
+      "presentaciones": [
+        250
+      ],
+      "limitado": true,
+      "bolsa": "productos/bolsa-borbon-rosado-lavado-250g.png",
+      "fotos": [
+        "fotos/producto/borbon-rosado-250g-2400.jpg"
+      ],
+      "alt": "Bolsa rosada de Santo Monte Borbón Rosado lavado de 250 g.",
+      "alt_en": "Pink Santo Monte bag of washed Pink Bourbon, 250 g."
+    },
+    {
+      "slug": "typica-mejorado-lavado",
+      "orden": 3,
+      "nombre": "Typica Mejorado",
+      "nombre_en": "Typica Mejorado",
+      "proceso": "lavado",
+      "titular": "La Typica que no es Typica.",
+      "titular_en": "The Typica that isn't a Typica.",
+      "descripcion": "Se cree que surgió en Ecuador. Pero el nombre engaña: análisis de ADN la señalan como un cruce de Borbón con una línea etíope.\n\nLos nombres pueden mentir. La taza, no.",
+      "descripcion_en": "It's believed to have emerged in Ecuador. But the name misleads: DNA analysis points to a cross between Bourbon and an Ethiopian line.\n\nNames can lie. The cup can't.",
+      "perfil": "Lo fresco y frutal",
+      "perfil_en": "Fresh and fruity",
+      "para_ti_si": "Buscas algo frutal y brillante",
+      "para_ti_si_en": "You want something fruity and bright",
+      "notas": [
+        "Sandía",
+        "Cítrico",
+        "Frutos rojos"
+      ],
+      "notas_en": [
+        "Watermelon",
+        "Citrus",
+        "Red fruit"
+      ],
+      "presentaciones": [
+        250
+      ],
+      "limitado": false,
+      "bolsa": "productos/bolsa-typica-mejorado-lavado-250g.png",
+      "fotos": [
+        "fotos/producto/typica-mejorado-lavado-250g-2400.jpg"
+      ],
+      "alt": "Bolsa de Santo Monte Typica Mejorado lavado de 250 g.",
+      "alt_en": "Santo Monte bag of washed Typica Mejorado, 250 g."
+    },
+    {
+      "slug": "pacamara-amarillo-lavado",
+      "orden": 4,
+      "nombre": "Pacamara Amarillo",
+      "nombre_en": "Pacamara Amarillo",
+      "proceso": "lavado",
+      "titular": "Una taza limpia y luminosa.",
+      "titular_en": "A clean, luminous cup.",
+      "descripcion": "Pacamara es un cruce de Pacas y Maragogipe creado en El Salvador, de granos muy grandes. Esta versión madura en amarillo, y el lavado deja la fruta clara y sin ruido.\n\nPruébalo junto a su versión natural: es la mejor forma de entender qué hace el proceso.",
+      "descripcion_en": "Pacamara is a Pacas × Maragogipe cross from El Salvador, with very large beans. This one ripens yellow, and washing keeps the fruit clear and noise-free.\n\nTaste it next to its natural sibling: it's the best way to understand what processing does.",
+      "perfil": "Una taza limpia y luminosa",
+      "perfil_en": "A clean, luminous cup",
+      "para_ti_si": "Buscas algo frutal y brillante",
+      "para_ti_si_en": "You want something fruity and bright",
+      "notas": [
+        "Melocotón",
+        "Durazno",
+        "Frutos amarillos"
+      ],
+      "notas_en": [
+        "Peach",
+        "Stone fruit",
+        "Yellow fruits"
+      ],
+      "presentaciones": [
+        250
+      ],
+      "limitado": false,
+      "bolsa": "productos/bolsa-pacamara-amarillo-lavado-250g.png",
+      "fotos": [
+        "fotos/producto/pacamara-amarillo-lavado-250g-negra-01-2400.jpg",
+        "fotos/producto/pacamara-amarillo-lavado-250g-negra-02-2400.jpg"
+      ],
+      "alt": "Bolsa negra de Santo Monte Pacamara Amarillo lavado de 250 g.",
+      "alt_en": "Black Santo Monte bag of washed Pacamara Amarillo, 250 g."
+    },
+    {
+      "slug": "pacamara-amarillo-natural",
+      "orden": 5,
+      "nombre": "Pacamara Amarillo",
+      "nombre_en": "Pacamara Amarillo",
+      "proceso": "natural",
+      "titular": "El mismo grano, secado dentro de su cereza.",
+      "titular_en": "The same bean, dried inside its cherry.",
+      "descripcion": "Es el mismo Pacamara Amarillo de nuestro lavado, pero secado dentro de su cereza durante semanas.\n\nEl fruto le da cuerpo, dulzor y notas profundas. Pocas bolsas.",
+      "descripcion_en": "The same Pacamara Amarillo as our washed lot, but dried inside its cherry for weeks.\n\nThe fruit gives it body, sweetness and deep notes. Very few bags.",
+      "perfil": "Lo intenso y profundo",
+      "perfil_en": "Intense and deep",
+      "para_ti_si": "Te gusta el chocolate y el caramelo",
+      "para_ti_si_en": "You love chocolate and caramel",
+      "notas": [
+        "Chocoso",
+        "Cacao",
+        "Caramelo",
+        "Cítrico"
+      ],
+      "notas_en": [
+        "Chocolatey",
+        "Cacao",
+        "Caramel",
+        "Citrus"
+      ],
+      "presentaciones": [
+        250
+      ],
+      "limitado": true,
+      "bolsa": "productos/bolsa-pacamara-amarillo-natural-250g.png",
+      "fotos": [
+        "fotos/producto/pacamara-amarillo-natural-250g-2400.jpg"
+      ],
+      "alt": "Bolsa dorada de Santo Monte Pacamara Amarillo natural de 250 g.",
+      "alt_en": "Gold Santo Monte bag of natural Pacamara Amarillo, 250 g."
+    }
+  ],
+  "kits": [
+    {
+      "slug": "kit-prensa-francesa",
+      "orden": 2,
+      "nombre": "Kit prensa francesa",
+      "nombre_en": "French press kit",
+      "perfil": "Inmersión",
+      "perfil_en": "Immersion",
+      "descripcion": "Cuerpo y dulzor sin complicaciones, para la mesa de todos los días.",
+      "descripcion_en": "Body and sweetness, no fuss, for the everyday table.",
+      "fotos": [],
+      "alt": null,
+      "alt_en": null
+    },
+    {
+      "slug": "kit-v60",
+      "orden": 1,
+      "nombre": "Kit V60",
+      "nombre_en": "V60 kit",
+      "perfil": "Filtrado",
+      "perfil_en": "Pour-over",
+      "descripcion": "Todo para servir una taza limpia en casa, con nuestra receta de bitácora.",
+      "descripcion_en": "Everything to brew a clean cup at home, with our logbook recipe.",
+      "fotos": [
+        "fotos/proceso/v60-preparando-2400.jpg"
+      ],
+      "alt": "Café filtrándose en un V60.",
+      "alt_en": "Coffee dripping through a V60."
+    }
+  ]
+}
