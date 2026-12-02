@@ -26,9 +26,19 @@ poner() {
 }
 leer() { grep -E "^$2=" "$1" | head -1 | cut -d= -f2-; }
 
+# Si el puerto ya lo usa otro proyecto, se avisa en vez de fallar a mitad de camino.
+for puerto in "$PUERTO_WEB" "$PUERTO_API"; do
+  if php -r 'exit(@fsockopen("127.0.0.1", (int) $argv[1]) ? 0 : 1);' "$puerto"; then
+    echo "✗ El puerto $puerto ya está en uso (¿otro proyecto abierto?)."
+    echo "  Ciérralo o elige otros: PUERTO_WEB=3005 PUERTO_API=8005 bash scripts/local.sh"
+    exit 1
+  fi
+done
+
 echo "→ API (Laravel)"
 cd "$RAIZ/api"
-[ -d vendor ] || composer install --no-interaction
+# Se revisa un archivo concreto, no la carpeta: una instalación interrumpida deja la carpeta a medias.
+[ -f vendor/autoload.php ] || composer install --no-interaction
 if [ ! -f .env ]; then
   cp .env.example .env
   php artisan key:generate -q
@@ -50,7 +60,7 @@ fi
 
 echo "→ Sitio (Next.js)"
 cd "$RAIZ/web"
-[ -d node_modules ] || npm install --no-audit --no-fund
+[ -f node_modules/next/package.json ] || npm install --no-audit --no-fund
 [ -f .env.local ] || cp .env.example .env.local
 poner .env.local BACKEND_URL "http://localhost:${PUERTO_API}"
 poner .env.local API_INTERNA "http://localhost:${PUERTO_API}/api"

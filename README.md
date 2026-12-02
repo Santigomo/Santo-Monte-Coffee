@@ -16,6 +16,21 @@ Decisiones del proyecto: [`CLAUDE.md`](./CLAUDE.md). Arquitectura de referencia:
 
 ## Correr en local
 
+### Con un solo comando (recomendado)
+
+Con PHP 8.3+, Composer y Node 22 instalados (Laravel Herd trae PHP y Composer), desde la raíz del proyecto:
+
+```bash
+bash scripts/local.sh
+```
+
+La primera vez instala todo, crea la base con los cafés y genera las claves. Después solo arranca.
+Sitio en <http://localhost:3001>, panel en <http://localhost:3001/admin> (contraseña `monte-local`, se cambia en `web/.env.local`).
+Usa los puertos 3001 y 8002 para no chocar con otro proyecto; para otros: `PUERTO_WEB=3005 PUERTO_API=8005 bash scripts/local.sh`.
+En Windows, córrelo desde Git Bash. Para apagar todo: Ctrl + C.
+
+### Paso a paso
+
 Requisitos: PHP 8.3+ (con sqlite, gd, intl, mbstring), Composer, Node 22 y FFmpeg (opcional, para videos subidos desde el panel).
 
 ### 1. API
