@@ -6,8 +6,15 @@ import type { Lang } from "@/lib/catalogo";
 import { brujula, lecciones, portadaLeccion, recetas } from "@/lib/contenido";
 import { rutas, t } from "@/lib/i18n";
 import { MARCA } from "@/lib/marca";
+import { RecetaTarjeta } from "@/components/sitio/RecetaTarjeta";
+import { getCatalogo, tr } from "@/lib/catalogo";
+import { nombreCompleto } from "@/lib/i18n";
 
-export function Aprende({ lang }: { lang: Lang }) {
+export async function Aprende({ lang }: { lang: Lang }) {
+  // Nombres de los cafés para enlazar cada receta con su ficha. Si la API no responde,
+  // las recetas se muestran igual, solo que sin enlaces.
+  const productos = (await getCatalogo().catch(() => [])).flatMap((c) => c.productos);
+  const nombres: Record<string, string> = Object.fromEntries(productos.map((p) => [p.slug, nombreCompleto(tr(p.nombre, p.nombre_en, lang), p.proceso, lang)]));
   const tx = t(lang);
   const es = lang === "es";
   const alterna = rutas.aprende[es ? "en" : "es"];
@@ -54,16 +61,7 @@ export function Aprende({ lang }: { lang: Lang }) {
             <h2 id="recetas-titulo" className="display t-4" style={{ marginTop: "1rem" }}>{es ? "Recetas del monte" : "Mountain recipes"}</h2>
             <div style={{ display: "grid", gap: "1.2rem", marginTop: "3rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))" }}>
               {recetas.map((r) => (
-                <article key={r.id} className="receta revelar" aria-labelledby={`r-${r.id}`}>
-                  <p className="etiqueta">{r.cafe[lang]}</p>
-                  <h3 id={`r-${r.id}`} className="display t-3" style={{ marginTop: "0.6rem" }}>{r.titulo[lang]}</h3>
-                  <p className="suave" style={{ marginTop: "1rem", fontSize: "var(--t-pequeno)" }}>{r.bajada[lang]}</p>
-                  <dl className="datos" style={{ marginTop: "1.6rem", gridTemplateColumns: "repeat(3, 1fr)" }}>
-                    {r.datos.map((d) => <div key={d.etiqueta.es}><dt>{d.etiqueta[lang]}</dt><dd className="display" style={{ fontSize: "1.6rem" }}>{d.valor}</dd></div>)}
-                  </dl>
-                  <ol className="pasos">{r.pasos.map((p) => <li key={p.tiempo}><span className="display">{p.tiempo}</span><span>{p.texto[lang]}</span></li>)}</ol>
-                  <p className="mano t-1" style={{ marginTop: "1.4rem" }}>{r.cierre[lang]}</p>
-                </article>
+                <RecetaTarjeta key={r.id} receta={r} lang={lang} enlaces={r.cafes.map((slug) => ({ slug, nombre: nombres[slug] })).filter((c) => c.nombre)} />
               ))}
             </div>
             <h3 className="serif t-2" style={{ marginTop: "4rem" }}>{es ? "Brújula de extracción" : "Extraction compass"}</h3>

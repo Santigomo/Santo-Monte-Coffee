@@ -189,11 +189,14 @@ export interface Receta {
   datos: { valor: string; etiqueta: T }[];
   pasos: { tiempo: string; texto: T }[];
   cierre: T;
+  /** Slugs de los cafés de la receta: la ficha de cada uno muestra la receta y la receta enlaza al café. */
+  cafes: string[];
 }
 
 export const recetas: Receta[] = [
   {
     id: 'v60',
+    cafes: ['borbon-rosado-lavado'],
     titulo: { es: 'Bitácora V60', en: 'V60 logbook' },
     bajada: {
       es: 'Mismo café. Misma molienda. Dos tazas distintas. Solo cambié en cuántas partes serví el agua: con cuatro, la taza subió de 82 a 85 puntos.',
@@ -219,6 +222,7 @@ export const recetas: Receta[] = [
   },
   {
     id: 'blend',
+    cafes: ['pacamara-amarillo-lavado', 'borbon-rosado-lavado'],
     titulo: { es: 'Bitácora de blends', en: 'Blend logbook' },
     bajada: {
       es: 'Mezclé dos cafés en cinco proporciones. El 50/50 fue el peor: los dos cafés se pelearon en vez de sumar. Ganó el 60/40, con 87 puntos: durazno y melcocha.',
@@ -251,3 +255,6 @@ export const brujula: { sintoma: T; ajuste: T }[] = [
   { sintoma: { es: 'Pesada', en: 'Heavy' }, ajuste: { es: 'Más agua', en: 'More water' } },
   { sintoma: { es: 'Aguada', en: 'Watery' }, ajuste: { es: 'Más café', en: 'More coffee' } },
 ];
+
+/** Recetas de bitácora que usan este café (para mostrarlas en su ficha). */
+export const recetasDe = (slug: string) => recetas.filter((r) => r.cafes.includes(slug));
