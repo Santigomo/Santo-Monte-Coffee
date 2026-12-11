@@ -3,11 +3,15 @@ import { SelectorPedido } from "@/components/carrito/SelectorPedido";
 import { Encabezado } from "@/components/sitio/Encabezado";
 import { JsonLd } from "@/components/sitio/JsonLd";
 import { Pie } from "@/components/sitio/Pie";
-import { tr, type Lang, type ProductoDetalle } from "@/lib/catalogo";
+import { RecetaTarjeta } from "@/components/sitio/RecetaTarjeta";
+import { TarjetaCafe } from "@/components/sitio/TarjetaCafe";
+import { tr, type Lang, type Producto as ProductoT, type ProductoDetalle } from "@/lib/catalogo";
+import { recetasDe } from "@/lib/contenido";
 import { formatoAltura, nombreCompleto, procesoTexto, rutaProducto, rutas, t } from "@/lib/i18n";
 import { MARCA, waLink } from "@/lib/marca";
 
-export function Producto({ producto: p, lang }: { producto: ProductoDetalle; lang: Lang }) {
+/** `otros`: el resto del catálogo, para sugerir otros cafés del lote al final de la ficha. */
+export function Producto({ producto: p, lang, otros = [] }: { producto: ProductoDetalle; lang: Lang; otros?: ProductoT[] }) {
   const tx = t(lang);
   const nombre = tr(p.nombre, p.nombre_en, lang);
   const completo = nombreCompleto(nombre, p.proceso, lang);
@@ -15,6 +19,13 @@ export function Producto({ producto: p, lang }: { producto: ProductoDetalle; lan
   const parrafos = tr(p.descripcion, p.descripcion_en, lang).split(/\n\s*\n/).filter(Boolean);
   const alterna = rutaProducto(p.slug, lang === "es" ? "en" : "es");
   const fotos = p.medios.filter((m) => m.url);
+  const recetas = recetasDe(p.slug);
+  const nombreDe = (slug: string) => {
+    const c = slug === p.slug ? p : otros.find((o) => o.slug === slug);
+    return c ? nombreCompleto(tr(c.nombre, c.nombre_en, lang), c.proceso, lang) : "";
+  };
+  // Venta cruzada: primero los cafés de la misma categoría, sin "próximamente" ni el actual.
+  const sugeridos = otros.filter((o) => o.slug !== p.slug && !o.proximamente && o.es_cafe === p.es_cafe).slice(0, 4);
 
   const productoLd = {
     "@context": "https://schema.org",
@@ -120,6 +131,43 @@ export function Producto({ producto: p, lang }: { producto: ProductoDetalle; lan
                     )}
                   </figure>
                 ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {recetas.length > 0 && (
+          <section className="seccion seccion--leche" aria-labelledby="como-prepararlo">
+            <div className="contenedor">
+              <div className="titulo-seccion revelar">
+                <img src="/marca/ojo-sticker-oscuro.svg" alt="" className="marca-seccion" width={54} height={30} />
+                <h2 id="como-prepararlo" className="display t-3">{lang === "es" ? "Así lo preparamos" : "How we brew it"}</h2>
+                <p className="suave">{lang === "es" ? "La receta de nuestra bitácora con este café." : "The recipe from our logbook with this coffee."}</p>
+              </div>
+              <div style={{ display: "grid", gap: "1.2rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))" }}>
+                {recetas.map((r) => (
+                  <RecetaTarjeta key={r.id} receta={r} lang={lang} compacta
+                    enlaces={r.cafes.filter((s) => s !== p.slug).map((slug) => ({ slug, nombre: nombreDe(slug) })).filter((c) => c.nombre)} />
+                ))}
+              </div>
+              <Link className="enlace" href={`${rutas.aprende[lang]}#recetas`} style={{ display: "inline-block", marginTop: "1.6rem", fontSize: "var(--t-pequeno)" }}>
+                {lang === "es" ? "Más recetas y lecciones →" : "More recipes and lessons →"}
+              </Link>
+            </div>
+          </section>
+        )}
+
+        {sugeridos.length > 0 && (
+          <section className="seccion seccion--verde" aria-labelledby="otros-cafes">
+            <img src="/marca/ojo-crema.svg" alt="" className="ojo-fondo" style={{ right: "-25%", top: "-10%" }} loading="lazy" fetchPriority="low" />
+            <div className="contenedor">
+              <div className="titulo-seccion revelar">
+                <img src="/marca/ojo-sticker-crema.svg" alt="" className="marca-seccion" width={54} height={30} />
+                <h2 id="otros-cafes" className="display t-3">{lang === "es" ? "Del mismo monte" : "From the same mountain"}</h2>
+                <p className="suave">{lang === "es" ? "Otros cafés del lote para armar tu pedido." : "Other coffees from the lot to build your order."}</p>
+              </div>
+              <div className="grilla-cafes">
+                {sugeridos.map((o, i) => <TarjetaCafe key={o.id} producto={o} lang={lang} indice={i} />)}
               </div>
             </div>
           </section>

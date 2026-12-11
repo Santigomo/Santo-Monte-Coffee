@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function Pagina({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const producto = await getProducto(slug);
+  const [producto, categorias] = await Promise.all([getProducto(slug), getCatalogo().catch(() => [])]);
   if (!producto) notFound();
-  return <Producto producto={producto} lang="en" />;
+  return <Producto producto={producto} lang="en" otros={categorias.flatMap((c) => c.productos)} />;
 }
