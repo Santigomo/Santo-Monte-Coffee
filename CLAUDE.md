@@ -58,6 +58,21 @@ Decisiones del sitio de **Santo Monte · Café de altura y especialidad**. Mante
 - Video del hero: `public/videos/hero-v1-{vertical,horizontal}.{webm,mp4,jpg}`. Para reemplazarlo, cambia el nombre (`hero-v2`).
 - SEO: `metadatos()` con canonical + hreflang, JSON-LD (`Organization`, `WebSite`, `Product` sin `offers`, `BreadcrumbList`, `Place`, `Article`), `sitemap.ts`, `robots.ts` (bloquea `/admin` y `/api`).
 
+## Patrones de tiendas de café aplicados (investigación de diciembre 2026)
+
+Se revisó qué hacen las tiendas de especialidad que más venden (Onyx, Coffee Collective, Blue Tokai y guías de UX para tostadores)
+y se aplicó solo lo compatible con las decisiones del dueño (sin precios, sin fechas, diseño sobrio, sin inventar datos):
+
+- **Mismos datos en la tarjeta y en la ficha:** la tarjeta muestra perfil + notas de cata, para comparar sin entrar.
+- **Foto en contexto al pasar el puntero** (`.tarjeta__foto`): solo en pantallas con puntero; en el celular `<picture>` cae en un GIF de 1 px y la foto no se descarga.
+- **Guía de preparación junto al café:** `Receta.cafes` en `lib/contenido.ts` une cada receta de bitácora con sus cafés. La ficha muestra «Así lo preparamos» y la receta en Aprende enlaza a los cafés (`RecetaTarjeta`).
+- **Venta cruzada:** «Del mismo monte» al final de la ficha con otros cafés del lote.
+- **Compra siempre a mano en el celular:** barra fija (`.barra-pedido`) cuando el selector sale de pantalla; va en un portal a `<body>` (dentro de la ficha quedaba debajo de otras secciones) y esconde el botón flotante.
+- **Pedido visible en el encabezado:** contador junto al menú (compacto en el celular: ojo + número).
+- **Franja de confianza bajo el hero** solo con datos reales: finca, altura, grano entero 250 g, etiquetado a mano, pedido por WhatsApp.
+
+Descartado por ahora (pediría datos que el dueño no ha dado): escalas de acidez/cuerpo, quiz de recomendación, suscripción, reseñas.
+
 ## Identidad visual
 
 - Paleta: negro tierra `#0E0D0B`, verde monte `#2F3B2A`, musgo `#5E6B4E`, crema de café `#D9C3A0`, crema leche `#EFE6D6`, papel `#F7F1E6`.
@@ -68,7 +83,7 @@ Decisiones del sitio de **Santo Monte · Café de altura y especialidad**. Mante
 
 ## Rendimiento (Lighthouse móvil, build de producción en local)
 
-Inicio 92 · Origen 93 · Aprende 92 · Ficha 86 en rendimiento; 100 en accesibilidad, buenas prácticas y SEO.
+Inicio 86–94 (varía entre corridas) · Aprende 90 · Ficha 87 en rendimiento; 100 en accesibilidad, buenas prácticas y SEO.
 La ficha pierde puntos porque en local la bolsa pasa por el servidor de PHP de un solo hilo; en producción la sirve nginx.
 Archivo no se precarga (88 KB competían con la imagen LCP). Tras cada `npm run build` hay que revalidar (lo hace `actualizar.sh`):
 si no, el caché ISR puede quedar con páginas que apuntan a CSS/JS de la compilación anterior.
