@@ -220,14 +220,14 @@ ul, ol { padding: 0; list-style: none; }
   transition: transform calc(var(--beat) * 6) var(--ease);
 }
 .tarjeta:hover .tarjeta__bolsa img { transform: translateY(-8px) rotate(-1.2deg); }
-.tarjeta__estado { position: absolute; top: 1rem; left: 1rem; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.tarjeta__estado { position: absolute; top: 1rem; left: 1rem; z-index: 2; display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .tarjeta h3 { line-height: 1; }
 .tarjeta h3 a { text-decoration: none; }
 .tarjeta h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* toda la tarjeta es clickeable */
 .tarjeta__proceso { color: var(--crema); margin-top: 0.35rem; }
 .tarjeta__notas { margin-top: 1rem; font-size: var(--t-pequeno); color: var(--fg-suave); }
-.tarjeta__pie { margin-top: auto; padding-top: 1.4rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-size: var(--t-pequeno); }
-.tarjeta__pie .display { font-size: 1.25rem; color: var(--crema); }
+.tarjeta__pie { margin-top: auto; padding-top: 1.4rem; display: flex; flex-direction: column; gap: 0.2rem; font-size: var(--t-pequeno); }
+.tarjeta__pie .display { font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.25rem); color: var(--crema); white-space: nowrap; }
 .tarjeta--agotada .tarjeta__bolsa img { filter: grayscale(0.7) drop-shadow(0 26px 26px rgb(0 0 0 / 0.42)); opacity: 0.6; }
 
 /* ---------- Guía ---------- */
@@ -339,6 +339,58 @@ ul, ol { padding: 0; list-style: none; }
 .indice-lecciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .receta { background: var(--velo); border-radius: calc(var(--radio) * 3); padding: clamp(1.4rem, 4vw, 2.4rem); }
 .receta .datos > div { background: color-mix(in srgb, var(--negro) 20%, transparent); }
+.seccion--leche .receta .datos > div, .seccion--papel .receta .datos > div { background: var(--velo); }
 .pasos { display: grid; gap: 0.7rem; margin-top: 1.6rem; }
 .pasos li { display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.8rem; align-items: baseline; font-size: var(--t-pequeno); }
-.pasos .display { font-size: 1.3rem; color: var(--crema); }
+.pasos .display { font-size: 1.3rem; color: var(--acento); }
+
+/* Paso a paso plegable en la receta de la ficha (sin JavaScript: <details>). */
+.receta__pasos { margin-top: 1.4rem; }
+.receta__pasos summary { cursor: pointer; font-size: var(--t-pequeno); text-transform: uppercase; letter-spacing: 0.14em; color: var(--acento); list-style: none; }
+.receta__pasos summary::-webkit-details-marker { display: none; }
+.receta__pasos summary::after { content: " +"; }
+.receta__pasos[open] summary::after { content: " −"; }
+
+/* Barra de pedido fija (solo celular, en la ficha). */
+.barra-pedido {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 56;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+  padding: 0.7rem var(--margen) calc(0.7rem + env(safe-area-inset-bottom));
+  background: var(--negro); color: var(--leche);
+  box-shadow: 0 -12px 30px -16px rgb(0 0 0 / 0.6);
+  animation: aparecer calc(var(--beat) * 4) var(--ease) both;
+}
+.barra-pedido__nombre { display: flex; align-items: center; gap: 0.7rem; min-width: 0; font-size: var(--t-pequeno); line-height: 1.3; }
+.barra-pedido__nombre strong { font-family: var(--f-serif), Georgia, serif; font-weight: 400; font-size: 1.05rem; }
+.barra-pedido__nombre small { color: color-mix(in srgb, var(--leche) 70%, transparent); }
+.barra-pedido .boton { flex-shrink: 0; min-height: 46px; padding-inline: 1.1em; background: var(--crema); color: var(--negro); }
+.barra-pedido .boton:hover { background: var(--leche); }
+.con-barra-pedido .boton-pedido { display: none; }
+@media (min-width: 800px) { .barra-pedido { display: none; } }
+
+/* Tarjeta: perfil (mismo dato que en la ficha) y foto en contexto al pasar el puntero. */
+.tarjeta__perfil { margin-top: 0.8rem; font-family: var(--f-serif), Georgia, serif; font-size: 1.05rem; line-height: 1.25; }
+.tarjeta__notas { margin-top: 0.4rem; }
+.tarjeta__bolsa { position: relative; border-radius: calc(var(--radio) * 1.5); overflow: hidden; }
+.tarjeta__foto { position: absolute; inset: 0; opacity: 0; transition: opacity calc(var(--beat) * 4) var(--ease); }
+.tarjeta__foto img { width: 100%; height: 100%; object-fit: cover; filter: none; transform: none !important; }
+@media (hover: hover) and (min-width: 800px) {
+  .tarjeta:hover .tarjeta__foto, .tarjeta:focus-within .tarjeta__foto { opacity: 1; }
+}
+
+/* Franja de datos reales bajo el hero. */
+.franja { background: var(--crema); color: var(--negro); }
+.franja ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 2.2rem; padding-block: 1rem; font-size: var(--t-pequeno); text-transform: uppercase; letter-spacing: 0.14em; text-align: center; }
+.franja li { display: inline-flex; align-items: center; gap: 0.6rem; }
+.franja img { width: 26px; height: auto; }
+
+/* Contador del pedido en el encabezado. */
+.boton-encabezado-pedido { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--velo); border: 0; border-radius: 99px; padding: 0.45rem 0.8rem; cursor: pointer; font-family: var(--f-mono), monospace; font-size: var(--t-pequeno); letter-spacing: 0.12em; text-transform: uppercase; color: var(--leche); min-height: 42px; }
+.boton-encabezado-pedido span { background: var(--crema); color: var(--negro); border-radius: 99px; min-width: 1.5rem; height: 1.5rem; display: grid; place-items: center; letter-spacing: 0; font-weight: 700; }
+
+/* En el celular el botón del pedido del encabezado es compacto: ojo + número. */
+@media (max-width: 799px) {
+  .boton-encabezado-pedido { padding: 0.35rem 0.55rem; }
+  .boton-encabezado-pedido .texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+.boton-encabezado-pedido img { width: 26px; height: auto; }

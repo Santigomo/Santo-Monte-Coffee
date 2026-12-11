@@ -19,6 +19,14 @@ export function TarjetaCafe({ producto, lang, indice }: { producto: Producto; la
       </div>
       <div className="tarjeta__bolsa">
         {producto.bolsa && <img src={producto.bolsa} alt="" width={300} height={460} loading="lazy" decoding="async" />}
+        {producto.portada?.url && producto.portada.tipo === "imagen" && (
+          // Al pasar el puntero se ve la bolsa en contexto. Solo en pantallas con puntero:
+          // en el celular <picture> cae en un GIF de 1 px y la foto nunca se descarga.
+          <picture className="tarjeta__foto">
+            <source media="(hover: hover) and (min-width: 800px)" srcSet={producto.portada.url} />
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width={600} height={750} loading="lazy" decoding="async" />
+          </picture>
+        )}
       </div>
       <h3>
         <Link href={rutaProducto(producto.slug, lang)}>
@@ -26,6 +34,7 @@ export function TarjetaCafe({ producto, lang, indice }: { producto: Producto; la
           <span className="display tarjeta__proceso t-1" style={{ display: "block" }}>{procesoTexto(producto.proceso, lang)}</span>
         </Link>
       </h3>
+      {tr(producto.perfil, producto.perfil_en, lang) && <p className="tarjeta__perfil">{tr(producto.perfil, producto.perfil_en, lang)}</p>}
       {notas.length > 0 && <p className="tarjeta__notas">{notas.join(" · ")}</p>}
       <div className="tarjeta__pie">
         <span className="suave">{producto.presentaciones.map((g) => `${g} g`).join(" · ")}</span>

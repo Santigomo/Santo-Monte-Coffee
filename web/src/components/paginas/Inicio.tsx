@@ -7,7 +7,7 @@ import { Pie } from "@/components/sitio/Pie";
 import { TarjetaCafe } from "@/components/sitio/TarjetaCafe";
 import { getAviso, getCatalogo, tr, type Aviso as AvisoT, type Categoria, type Lang } from "@/lib/catalogo";
 import { lecciones } from "@/lib/contenido";
-import { nombreCompleto, rutaProducto, rutas, t } from "@/lib/i18n";
+import { formatoAltura, nombreCompleto, rutaProducto, rutas, t } from "@/lib/i18n";
 import { instagramUrl, MARCA, waLink } from "@/lib/marca";
 
 export async function Inicio({ lang }: { lang: Lang }) {
@@ -42,6 +42,17 @@ export async function Inicio({ lang }: { lang: Lang }) {
             </div>
           </div>
         </section>
+
+        {/* Franja de datos reales: lo que da confianza sin inventar promesas (sin precios ni fechas). */}
+        <div className="franja">
+          <ul className="contenedor">
+            <li><img src="/marca/ojo-sticker-oscuro.svg" alt="" width={26} height={15} />{MARCA.finca} · {MARCA.municipio}, {MARCA.departamento}</li>
+            <li>{formatoAltura(MARCA.altitud, lang)} {tx.msnm}</li>
+            <li>{lang === "es" ? "Grano entero · 250 g" : "Whole bean · 250 g"}</li>
+            <li>{lang === "es" ? "Etiquetado a mano" : "Hand-labelled"}</li>
+            <li>{lang === "es" ? "Pedido directo por WhatsApp" : "Order direct on WhatsApp"}</li>
+          </ul>
+        </div>
 
         {/* Manifiesto */}
         <section className="seccion seccion--papel" aria-labelledby="manifiesto">

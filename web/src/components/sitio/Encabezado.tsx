@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useCarrito } from "@/components/carrito/CarritoProvider";
 import type { Lang } from "@/lib/catalogo";
 import { rutas, t } from "@/lib/i18n";
 import { MARCA, waLink } from "@/lib/marca";
@@ -21,6 +22,13 @@ export function Encabezado({ lang, alterna }: { lang: Lang; alterna: string }) {
   const tx = t(lang);
   const ruta = usePathname();
   const [menu, setMenu] = useState(false);
+  const { totalBolsas, abrir } = useCarrito();
+  // El pedido siempre a la vista en el encabezado, no solo en el botón flotante.
+  const botonPedido = totalBolsas > 0 && (
+    <button type="button" className="boton-encabezado-pedido" onClick={abrir} aria-label={`${tx.tuPedido}: ${totalBolsas} ${tx.bolsas}`}>
+      <img src="/marca/ojo-sticker-crema.svg" alt="" width={26} height={15} /><b className="texto" style={{ fontWeight: 400 }}>{tx.tuPedido}</b> <span>{totalBolsas}</span>
+    </button>
+  );
   const links = [
     { href: rutas.cafes[lang], label: tx.navCafes },
     { href: rutas.origen[lang], label: tx.navOrigen },
@@ -48,10 +56,13 @@ export function Encabezado({ lang, alterna }: { lang: Lang; alterna: string }) {
               <li key={l.href}><Link href={l.href} aria-current={ruta === l.href ? "page" : undefined}>{l.label}</Link></li>
             ))}
             <li><a href={alterna} hrefLang={lang === "es" ? "en" : "es"} lang={lang === "es" ? "en" : "es"}>{lang === "es" ? "EN" : "ES"}</a></li>
-            <li><a className="boton" style={{ minHeight: 42, padding: "0.6em 1.1em" }} href={waLink(tx.waGeneral)} target="_blank" rel="noopener">{tx.pedirWhatsapp}</a></li>
+            <li>{botonPedido || <a className="boton" style={{ minHeight: 42, padding: "0.6em 1.1em" }} href={waLink(tx.waGeneral)} target="_blank" rel="noopener">{tx.pedirWhatsapp}</a>}</li>
           </ul>
         </nav>
+        <div className="solo-movil" style={{ gap: "0.5rem", alignItems: "center" }}>
+          {botonPedido}
         <button type="button" className="boton boton--velo solo-movil" style={{ minHeight: 44 }} aria-expanded={menu} aria-controls="menu-movil" onClick={() => setMenu(true)}>{tx.menu}</button>
+        </div>
       </div>
 
       {menu && (
